@@ -1,0 +1,25 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net8.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <LangVersion>12</LangVersion>
+    <BuiltInComInteropSupport>true</BuiltInComInteropSupport>
+    <AvaloniaUseCompiledBindingsByDefault>true</AvaloniaUseCompiledBindingsByDefault>
+    <AssemblyName>RiscVSimulator</AssemblyName>
+  </PropertyGroup>
+  <ItemGroup>
+    <!-- Versão 11.x do Avalonia; se quiser travar uma versão exata, troque o curinga (ex.: 11.2.8). -->
+    <PackageReference Include="Avalonia" Version="11.2.*" />
+    <PackageReference Include="Avalonia.Desktop" Version="11.2.*" />
+    <PackageReference Include="Avalonia.Themes.Fluent" Version="11.2.*" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\RiscVSim.Core\RiscVSim.Core.csproj" />
+  </ItemGroup>
+  <ItemGroup>
+    <!-- Copia os programas de exemplo para ao lado do executável (aparecem na lista "Exemplos") -->
+    <None Include="..\..\programs\*.asm" Link="programs\%(Filename)%(Extension)" CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
+</Project>
